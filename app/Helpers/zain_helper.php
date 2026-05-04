@@ -19,8 +19,8 @@ use App\Models\FilterKataModel;
 function url($no)
 {
     $uri = current_url(true);
-    $url = $uri->getSegments()[$no];
-    return $url;
+    $segments = $uri->getSegments();
+    return isset($segments[$no]) ? $segments[$no] : '';
 }
 
 /**

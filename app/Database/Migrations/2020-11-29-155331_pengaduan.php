@@ -26,7 +26,8 @@ class Pengaduan extends Migration
 			],
 			'kategori_id'		=> [
 				'type'			=> 'int',
-				'constraint'	=> 11
+				'constraint'	=> 11,
+				'unsigned'		=> true
 			],
 			'isi_laporan'	=> [
 				'type'			=> 'longtext',

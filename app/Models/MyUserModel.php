@@ -49,12 +49,10 @@ class MyUserModel extends Model
     public function getTotal($group_id)
     {
         $this->builder = $this->db->table('users');
-        $this->builder->select('users.id as userid, group_id, COUNT(group_id) as total');
+        $this->builder->select('COUNT(agu.user_id) as total');
         $this->builder->join('auth_groups_users agu', 'agu.user_id = users.id');
         $this->builder->join('auth_groups ag', 'ag.id = agu.group_id');
         $this->builder->where('ag.id =', $group_id);
-        $this->builder->groupBy('group_id');
-        $this->builder->orderBy('total', 'desc');
         $query = $this->builder->get();
         return $query->getResult();
     }
