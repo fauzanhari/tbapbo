@@ -14,10 +14,10 @@ class KategoriModel extends Model
     public function getCount()
     {
         return $this->table('pengaduan_kategori pk')
-            ->select('*, nama_kategori as nama')
-            ->selectCount('nama_kategori')
-            ->groupBy('nama_kategori')
-            ->join('pengaduan', 'pengaduan.kategori_id = pengaduan_kategori.id_pengaduan_kategori', 'left')
+            ->select('pk.id_pengaduan_kategori, pk.nama_kategori, pk.nama_kategori as nama')
+            ->select('COUNT(pengaduan.id_pengaduan) as jumlah_pengaduan')
+            ->join('pengaduan', 'pengaduan.kategori_id = pk.id_pengaduan_kategori', 'left')
+            ->groupBy('pk.id_pengaduan_kategori, pk.nama_kategori')
             ->get()->getResultArray();
     }
 }

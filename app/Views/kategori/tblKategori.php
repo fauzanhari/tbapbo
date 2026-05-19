@@ -15,11 +15,7 @@
             <tr>
                 <td class="text-center" width="7%"><?= $i++ ?>.</td>
                 <td><?= $row['nama'] ?></td>
-                <?php if ($row['id_pengaduan'] == null) { ?>
-                    <td class="text-center">0</td>
-                <?php } else { ?>
-                    <td class="text-center"><?= $row['nama_kategori'] ?></td>
-                <?php } ?>
+                <td class="text-center"><?= $row['jumlah_pengaduan'] ?></td>
 
                 <td class="text-center" width="10%">
                     <div class="dropdown">
@@ -29,7 +25,7 @@
                         <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
                             <button class="dropdown-item" onclick="edit(<?= $row['id_pengaduan_kategori'] ?>)"><i class="dw dw-edit2"></i> Edit</button>
 
-                            <?php if ($row['id_pengaduan'] == null) { ?>
+                            <?php if ($row['jumlah_pengaduan'] == 0) { ?>
                                 <button type="button" onclick="hapus(<?= $row['id_pengaduan_kategori'] ?>)" class="dropdown-item"><i class="dw dw-delete-3"></i> Hapus</button>
                             <?php } else { ?>
                                 <button type="button" class="dropdown-item disabled" data-toggle="tooltip" title="Kategori sudah terpakai, jadi tidak bisa dihapus"><i class="dw dw-delete-3"></i> Hapus</button>

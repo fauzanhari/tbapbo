@@ -112,8 +112,8 @@ class KategoriPengaduan extends BaseController
     public function updatedata()
     {
         if ($this->request->isAJAX()) {
-            $nama_kategori = $this->request->getVar('nama_kategori');
-            $row = $this->katModel->find($nama_kategori);
+            $id_pengaduan_kategori = $this->request->getVar('id_pengaduan_kategori');
+            $row = $this->katModel->find($id_pengaduan_kategori);
 
             // validasi utk field yg unique
             if ($row['nama_kategori'] == $this->request->getVar('nama_kategori')) {

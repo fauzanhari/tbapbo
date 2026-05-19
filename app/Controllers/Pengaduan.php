@@ -150,7 +150,7 @@ class Pengaduan extends BaseController
         return redirect()->to(base_url('/pengaduan'));
     }
 
-    public function formSelesai()
+    public function formSelesai($id = null)
     {
         if ($this->request->isAJAX()) {
             $id_pengaduan = $this->request->getVar('id_pengaduan');
@@ -192,7 +192,7 @@ class Pengaduan extends BaseController
         }
     }
 
-    public function formArsip()
+    public function formArsip($id = null)
     {
         if ($this->request->isAJAX()) {
             $id_pengaduan = $this->request->getVar('id_pengaduan');
@@ -232,7 +232,7 @@ class Pengaduan extends BaseController
         }
     }
 
-    public function formBatalArsip()
+    public function formBatalArsip($id = null)
     {
         if ($this->request->isAJAX()) {
             $id_pengaduan = $this->request->getVar('id_pengaduan');

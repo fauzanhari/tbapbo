@@ -4,7 +4,6 @@ namespace App\Controllers;
 
 use App\Models\MyUserModel;
 use App\Models\PengaduanModel;
-use App\Models\QuotesModel;
 use App\Models\AuthLoginModel;
 use App\Models\PengunjungModel;
 use CodeIgniter\I18n\Time;
@@ -17,12 +16,8 @@ class Dashboard extends BaseController
 
 		$userModel = new MyUserModel();
 		$pengaduanModel = new PengaduanModel();
-		$quotesModel = new QuotesModel();
 		$loginModel = new AuthLoginModel();
 		$pengunjungModel = new PengunjungModel();
-
-		// Quotes
-		$data['quote'] = $quotesModel->getRandom();
 
 		// Data Jumlah Pengaduan
 		$data['pengaduan_pending'] = $pengaduanModel->where('status', 'pending')->countAllResults();

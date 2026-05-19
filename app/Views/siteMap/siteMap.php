@@ -67,14 +67,6 @@
                         <h5 class="h5">Feedback</h5>
                         <ul>
                             <li><a href="<?= base_url('contact') ?>">Contact Us</a></li>
-                            <li><a href="<?= base_url('testimoni') ?>">Testimoni</a></li>
-                            <li><a href="<?= base_url('subscriber') ?>">Subscriber</a></li>
-                        </ul>
-                    </div>
-                    <div class="sitemap">
-                        <h5 class="h5">Quotes</h5>
-                        <ul>
-                            <li><a href="<?= base_url('quotes') ?>">Quotes</a></li>
                         </ul>
                     </div>
                 </div>

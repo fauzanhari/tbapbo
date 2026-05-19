@@ -288,7 +288,7 @@
     function arsipkan(id_pengaduan) {
         $.ajax({
             type: "POST",
-            url: "<?= base_url('pengaduan/formArsip/' . $p['id_pengaduan']) ?>",
+            url: "<?= base_url('pengaduan/formArsip') ?>/" + id_pengaduan,
             data: {
                 id_pengaduan: id_pengaduan
             },
@@ -309,7 +309,7 @@
     function batalarsip(id_pengaduan) {
         $.ajax({
             type: "POST",
-            url: "<?= base_url('pengaduan/formBatalArsip/' . $p['id_pengaduan']) ?>",
+            url: "<?= base_url('pengaduan/formBatalArsip') ?>/" + id_pengaduan,
             data: {
                 id_pengaduan: id_pengaduan
             },
@@ -330,7 +330,7 @@
     function selesai(id_pengaduan) {
         $.ajax({
             type: "POST",
-            url: "<?= base_url('pengaduan/formSelesai/' . $p['id_pengaduan']) ?>",
+            url: "<?= base_url('pengaduan/formSelesai') ?>/" + id_pengaduan,
             data: {
                 id_pengaduan: id_pengaduan
             },

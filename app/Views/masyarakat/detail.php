@@ -86,7 +86,7 @@
                                 <div class="profile-setting">
                                     <div class="justify-content-center">
                                         <p class="text-center mt-3 text-blue h5">
-                                            <?php if ($kk['no_kk']) { ?>
+                                            <?php if (!empty($kk['no_kk'])) { ?>
                                                 Kartu Keluarga No. <?= $kk['no_kk'] ?>
                                             <?php } else { ?>
                                                 Belum terdaftar dalam Kartu Keluarga manapun
@@ -371,7 +371,7 @@
         function arsipkan(id_pengaduan) {
             $.ajax({
                 type: "POST",
-                url: "<?= base_url('pengaduan/formArsip/' . $p['id_pengaduan']) ?>",
+                url: "<?= base_url('pengaduan/formArsip') ?>/" + id_pengaduan,
                 data: {
                     id_pengaduan: id_pengaduan
                 },
@@ -392,7 +392,7 @@
         function batalarsip(id_pengaduan) {
             $.ajax({
                 type: "POST",
-                url: "<?= base_url('pengaduan/formBatalArsip/' . $p['id_pengaduan']) ?>",
+                url: "<?= base_url('pengaduan/formBatalArsip') ?>/" + id_pengaduan,
                 data: {
                     id_pengaduan: id_pengaduan
                 },
@@ -413,7 +413,7 @@
         function selesai(id_pengaduan) {
             $.ajax({
                 type: "POST",
-                url: "<?= base_url('pengaduan/formSelesai/' . $p['id_pengaduan']) ?>",
+                url: "<?= base_url('pengaduan/formSelesai') ?>/" + id_pengaduan,
                 data: {
                     id_pengaduan: id_pengaduan
                 },

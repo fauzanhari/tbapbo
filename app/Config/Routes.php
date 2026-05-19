@@ -35,7 +35,7 @@ $routes->setAutoRoute(true);
 // ### ---> Front End
 // Home
 $routes->get('/', 'Home::index');
-$routes->post('/subscribe-email/(:num)/(:any)', 'Home::subscribeEmail/$1/$2');
+$routes->add('/subscribe-email/(:num)/(:any)', 'FeatureDisabled::index');
 
 // Lapor
 $routes->get('lapor', 'Home::lapor', ['filter' => 'role:Masyarakat'], ['as' => 'lapor']);
@@ -96,7 +96,7 @@ $routes->post('/petugas/update/(:num)', 'Petugas::update/$1', ['filter' => 'role
 $routes->post('/petugas/delete/(:num)/(:any)', 'Petugas::delete/$1', ['filter' => 'role:Admin']);
 
 // Data Masyarakat
-$routes->get('/masyarakat', 'Masyarakat::index', ['filter' => 'role:Admin'], ['as' => 'masyarakat']);
+$routes->get('/masyarakat', 'Masyarakat::index', ['filter' => 'role:Admin,Petugas'], ['as' => 'masyarakat']);
 $routes->get('/masyarakat/create', 'Masyarakat::create', ['filter' => 'role:Admin']);
 $routes->post('/masyarakat', 'Masyarakat::save', ['filter' => 'role:Admin']);
 $routes->post('/masyarakat/delete/(:num)', 'Masyarakat::delete/$1', ['filter' => 'role:Admin']);
@@ -106,7 +106,7 @@ $routes->post('/masyarakat/unban/(:num)', 'Masyarakat::unban/$1', ['filter' => '
 $routes->get('/masyarakat/detail/(:any)', 'Masyarakat::detail/$1', ['filter' => 'role:Admin,Petugas']);
 
 // Data Semua Pengguna
-$routes->get('/all-user', 'Alluser::index', ['filter' => 'role:Admin']);
+$routes->get('/all-user', 'Alluser::index', ['filter' => 'role:Admin,Petugas']);
 
 // Pengaduan
 $routes->get('/pengaduan', 'Pengaduan::index', ['filter' => 'role:Admin,Petugas']);
@@ -118,7 +118,8 @@ $routes->post('/pengaduan/formSelesai/(:num)', 'Pengaduan::formSelesai/$1', ['fi
 $routes->post('/pengaduan/updateSelesai', 'Pengaduan::updateSelesai', ['filter' => 'role:Admin,Petugas']);
 $routes->post('/pengaduan/formArsip/(:num)', 'Pengaduan::formArsip/$1', ['filter' => 'role:Admin,Petugas']);
 $routes->post('/pengaduan/updateArsip', 'Pengaduan::updateArsip', ['filter' => 'role:Admin,Petugas']);
-$routes->post('/pengaduan/formBatalArsip', 'Pengaduan::formBatalArsip', ['filter' => 'role:Admin,Petugas']);
+$routes->post('/pengaduan/formBatalArsip/(:num)', 'Pengaduan::formBatalArsip/$1', ['filter' => 'role:Admin,Petugas']);
+$routes->post('/pengaduan/updateBatalArsip', 'Pengaduan::updateBatalArsip', ['filter' => 'role:Admin,Petugas']);
 $routes->get('/pengaduan/hapusPesan/(:num)', 'Pengaduan::hapusPesan/$1', ['filter' => 'role:Admin,Petugas']);
 $routes->post('pengaduan/formCariPengaduan', 'Pengaduan::formCariPengaduan', ['filter' => 'role:Admin,Petugas']);
 $routes->get('pengaduan/cariPengaduan', 'Pengaduan::cariPengaduan', ['filter' => 'role:Admin,Petugas']);
@@ -141,37 +142,15 @@ $routes->post('cetakRW', 'Laporan::cetakRW', ['filter' => 'role:Admin,Petugas'])
 // Contact Us
 $routes->get('contact', 'Contact::index', ['filter' => 'role:Admin,Petugas']);
 
-// Testimoni
-$routes->get('testimoni', 'Testimoni::index', ['filter' => 'role:Admin,Petugas']);
-$routes->get('testimoni/formtambah', 'Testimoni::formtambah', ['filter' => 'role:Admin,Petugas']);
-$routes->post('testimoni/simpandata', 'Testimoni::simpandata', ['filter' => 'role:Admin,Petugas']);
-$routes->post('testimoni/getUsers', 'Testimoni::getUsers', ['filter' => 'role:Admin,Petugas']);
-$routes->post('testimoni/formedit', 'Testimoni::formedit', ['filter' => 'role:Admin,Petugas']);
-$routes->post('testimoni/updatedata', 'Testimoni::updatedata', ['filter' => 'role:Admin,Petugas']);
-$routes->post('testimoni/delete', 'Testimoni::delete', ['filter' => 'role:Admin,Petugas']);
-
-// Quotes
-$routes->get('/quotes', 'Quotes::index', ['filter' => 'role:Admin']);
-$routes->get('/quotes/index', 'Quotes::index', ['filter' => 'role:Admin']);
-$routes->get('/quotes/ambildata', 'Quotes::ambildata', ['filter' => 'role:Admin']);
-$routes->get('/quotes/formtambah', 'Quotes::formtambah', ['filter' => 'role:Admin']);
-$routes->get('/quotes/simpandata', 'Quotes::simpandata', ['filter' => 'role:Admin']);
-$routes->get('/quotes/formedit', 'Quotes::formedit', ['filter' => 'role:Admin']);
-$routes->get('/quotes/updatedata', 'Quotes::updatedata', ['filter' => 'role:Admin']);
-$routes->get('/quotes/hapus', 'Quotes::hapus', ['filter' => 'role:Admin']);
-
-// Subscriber
-$routes->get('/subscriber', 'Subscriber::index', ['filter' => 'role:Admin,Petugas']);
-$routes->post('/subscriber/delete/(:num)', 'Subscriber::delete/$1', ['filter' => 'role:Admin,Petugas']);
-
-// Filter Kata Kotor
-$routes->get('filter-kata', 'FilterKata::index', ['filter' => 'role:Admin']);
-$routes->get('filter-kata/ambildata', 'FilterKata::ambildata', ['filter' => 'role:Admin']);
-$routes->get('filter-kata/formtambah', 'FilterKata::formtambah', ['filter' => 'role:Admin']);
-$routes->post('filter-kata/simpandata', 'FilterKata::simpandata', ['filter' => 'role:Admin']);
-$routes->post('filter-kata/formedit', 'FilterKata::formedit', ['filter' => 'role:Admin']);
-$routes->post('filter-kata/updatedata', 'FilterKata::updatedata', ['filter' => 'role:Admin']);
-$routes->post('filter-kata/hapus', 'FilterKata::hapus', ['filter' => 'role:Admin']);
+// Fitur nonaktif
+$routes->add('testimoni', 'FeatureDisabled::index');
+$routes->add('testimoni/(:any)', 'FeatureDisabled::index');
+$routes->add('quotes', 'FeatureDisabled::index');
+$routes->add('quotes/(:any)', 'FeatureDisabled::index');
+$routes->add('subscriber', 'FeatureDisabled::index');
+$routes->add('subscriber/(:any)', 'FeatureDisabled::index');
+$routes->add('filter-kata', 'FeatureDisabled::index');
+$routes->add('filter-kata/(:any)', 'FeatureDisabled::index');
 
 // Rukun Tetangga
 $routes->get('/rt', 'RukunTetangga::index', ['filter' => 'role:Admin,Petugas']);

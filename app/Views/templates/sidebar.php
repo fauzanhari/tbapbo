@@ -24,6 +24,20 @@
 
                 <!-- Sidebar Petugas start -->
                 <?php if (in_groups('Petugas')) { ?>
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle 
+                        <?= url(2) == 'masyarakat' ||
+                            url(2) == 'all-user'
+                            ? 'active' : '';
+                        ?>">
+                            <span class="micon dw dw-user-11"></span><span class="mtext">Data Pengguna</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="<?= base_url('/masyarakat') ?>" class="<?= url(2) == 'masyarakat' ? 'active' : ''; ?>">Masyarakat</a></li>
+                            <li><a href="<?= base_url('/all-user') ?>" class="<?= url(2) == 'all-user' ? 'active' : ''; ?>">Semua Pengguna</a></li>
+                        </ul>
+                    </li>
+
                     <li>
                         <a href="<?= base_url('pengaduan') ?>" class="dropdown-toggle no-arrow 
                         <?= url(2) == 'pengaduan' ? 'active' : '' ?>">
@@ -54,19 +68,6 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="<?= base_url('testimoni') ?>" class="dropdown-toggle no-arrow 
-                    <?= url(2) == 'testimoni' ? 'active' : '' ?>">
-                            <span class="micon dw dw-chat-3"></span><span class="mtext">Testimoni</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="<?= base_url('subscriber') ?>" class="dropdown-toggle no-arrow 
-                    <?= url(2) == 'subscriber' ? 'active' : '' ?>">
-                            <span class="micon dw dw-star"></span><span class="mtext">Subscriber</span>
-                        </a>
-                    </li>
                 <?php } ?>
                 <!-- Sidebar Petugas end -->
 
@@ -122,33 +123,10 @@
                         </ul>
                     </li>
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle 
-                    <?= url(2) == 'contact' ||
-                        url(2) == 'testimoni' ||
-                        url(2) == 'subscriber'
-                        ? 'active' : '';
-                    ?>">
-                            <span class="micon dw dw-email1"></span><span class="mtext">Feedback</span>
-                        </a>
-                        <ul class="submenu">
-                            <li><a href="<?= base_url('/contact') ?>" class="<?= url(2) == 'contact' ? 'active' : ''; ?>">Contact Us</a></li>
-                            <li><a href="<?= base_url('/testimoni') ?>" class="<?= url(2) == 'testimoni' ? 'active' : ''; ?>">Testimoni</a></li>
-                            <li><a href="<?= base_url('/subscriber') ?>" class="<?= url(2) == 'subscriber' ? 'active' : ''; ?>">Subscriber</a></li>
-                        </ul>
-                    </li>
-
                     <li>
-                        <a href="<?= base_url('filter-kata') ?>" class="dropdown-toggle no-arrow 
-                    <?= url(2) == 'filter-kata' ? 'active' : '' ?>">
-                            <span class="micon dw dw-filter1"></span><span class="mtext">Filter Kata Kotor</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="<?= base_url('quotes') ?>" class="dropdown-toggle no-arrow 
-                    <?= url(2) == 'quotes' ? 'active' : '' ?>">
-                            <span class="micon dw dw-quotation"></span><span class="mtext">Quotes</span>
+                        <a href="<?= base_url('/contact') ?>" class="dropdown-toggle no-arrow 
+                    <?= url(2) == 'contact' ? 'active' : ''; ?>">
+                            <span class="micon dw dw-email1"></span><span class="mtext">Contact Us</span>
                         </a>
                     </li>
 

@@ -151,8 +151,15 @@ class Masyarakat extends BaseController
     {
         $pengaduan = $this->pengaduanModel->cariBerdasarNikUsername($username)->get()->getResultArray();
         $masyarakat = $this->userModel->getDetailMasyarakat($username);
+
+        if (!$masyarakat) {
+            session()->setFlashdata('error', 'Maaf, data masyarakat tidak ditemukan');
+            return redirect()->back();
+        }
+
         $kk = $this->kkModel->editDataNIK($masyarakat['userid']);
-        $keluarga = $this->kkModel->getDetailKK($kk['no_kk']);
+        $keluarga = $kk ? $this->kkModel->getDetailKK($kk['no_kk']) : [];
+        $userId = $masyarakat['userid'];
         // dd($kk);
         $data = [
             'title'         => 'Detail Masyarakat ' . $masyarakat['fullname'],
@@ -160,11 +167,11 @@ class Masyarakat extends BaseController
             'masyarakat'    => $masyarakat,
             'kk'            => $kk,
             'keluarga'      => $keluarga,
-            'totalPengaduan'    => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $masyarakat['user_id'])->countAllResults(),
-            'pengaduanProses'   => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $masyarakat['user_id'])->where('status', 'proses')->countAllResults(),
-            'pengaduanPending'  => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $masyarakat['user_id'])->where('status', 'pending')->countAllResults(),
-            'pengaduanArsip'    => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $masyarakat['user_id'])->where('status', 'arsip')->countAllResults(),
-            'pengaduanSelesai'  => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $masyarakat['user_id'])->where('status', 'selesai')->countAllResults()
+            'totalPengaduan'    => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $userId)->countAllResults(),
+            'pengaduanProses'   => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $userId)->where('status', 'proses')->countAllResults(),
+            'pengaduanPending'  => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $userId)->where('status', 'pending')->countAllResults(),
+            'pengaduanArsip'    => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $userId)->where('status', 'arsip')->countAllResults(),
+            'pengaduanSelesai'  => $this->pengaduanModel->select('id_pengaduan')->where('user_id =', $userId)->where('status', 'selesai')->countAllResults()
         ];
 
         return view('masyarakat/detail', $data);

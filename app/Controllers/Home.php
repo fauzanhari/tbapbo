@@ -6,9 +6,7 @@ use App\Database\Migrations\Pengaduan;
 use \App\Models\PengaduanModel;
 use \App\Models\KategoriModel;
 use \App\Models\PercakapanModel;
-use \App\Models\SubscriberModel;
 use \App\Models\ContactModel;
-use \App\Models\TestimoniModel;
 use \App\Models\PengunjungModel;
 use Myth\Auth\Entities\User;
 use CodeIgniter\I18n\Time;
@@ -28,8 +26,6 @@ class Home extends BaseController
         $this->pengaduanModel = new PengaduanModel;
         $this->kategoriModel = new KategoriModel;
         $this->percakapanModel = new PercakapanModel;
-        $this->subModel = new SubscriberModel;
-        $this->testimoni = new TestimoniModel;
         $this->pengunjung = new PengunjungModel;
         $this->config = config('Auth');
 
@@ -38,21 +34,12 @@ class Home extends BaseController
 
     public function index()
     {
-        // Testimoni start
-        $testimoni = $this->testimoni->select('*')
-            ->join('users', 'users.id = testimoni.user_id')
-            ->join('auth_groups_users agu', 'agu.user_id = users.id')
-            ->join('auth_groups ag', 'ag.id = agu.group_id')
-            ->get()->getResultArray();
-        // Testimoni end
-
         // pengunjung
         $this->_pengungjung();
 
         $data = [
             'title'         => '',
-            'total_pengaduan' => $this->pengaduanModel->countAll(),
-            'testimoni'     => $testimoni
+            'total_pengaduan' => $this->pengaduanModel->countAll()
         ];
 
         return view('home/index', $data);
@@ -195,37 +182,6 @@ class Home extends BaseController
                 session()->setFlashdata('error', 'Maaf, Sepertinya ada sesuatu yang salah');
                 return redirect()->back();
             }
-        }
-    }
-
-    public function subscribeEmail($id, $username = null)
-    {
-        $rules = [
-            'subEmail'        => [
-                'rules'     => 'required|valid_email|is_unique[subscriber.email]',
-                'errors'    => [
-                    'required'        => 'Maaf, alamat email harus di isi',
-                    'valid_email'    => 'Maaf, alamat email tidak valid',
-                    'is_unique'        => 'Email sudah terdaftar sebagai subscriber kami ^_^'
-                ]
-            ],
-        ];
-
-        if (!$this->validate($rules)) {
-            return redirect()->back()->withInput()
-                ->with('errors', service('validation')->getErrors());
-        }
-
-        $saveSub = [
-            'email'     => $this->request->getPost('subEmail'),
-            'user_id'   => $id
-        ];
-
-        $this->subModel->save($saveSub);
-
-        if ($saveSub) {
-            session()->setFlashdata('success', 'Terimakasih, selanjutnya Anda akan mendapatkan info terbaru melalui Email ^_^');
-            return redirect()->back();
         }
     }
 

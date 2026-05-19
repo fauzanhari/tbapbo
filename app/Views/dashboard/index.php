@@ -40,15 +40,7 @@
                     <?= salam(date('H:i')) ?>, <div class="weight-600 font-30 text-blue"><?= xss(limit_word(user()->fullname, 4)) ?>!</div>
                 </h4>
                 <p class="font-18 max-width-600">
-                    <i class="fa fa-quote-left"></i>
-                    <?php if ($quote) { ?>
-                        <?php foreach ($quote as $quotes) { ?>
-                            <?= $quotes->quote ?>
-                        <?php } ?>
-                    <?php } else { ?>
-                        Yakin kepada Allah, bermimpi yang besar, kerja keras, maka kesuksesan akan datang kepadamu
-                    <?php } ?>
-                    <i class="fa fa-quote-right"></i>
+                    Selamat datang di halaman pengelolaan pengaduan masyarakat.
                 </p>
             </div>
         </div>

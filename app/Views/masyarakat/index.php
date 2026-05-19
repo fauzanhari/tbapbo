@@ -9,6 +9,7 @@
                     <h4><?= $title; ?></h4>
                 </div>
             </div>
+            <?php if (in_groups('Admin')) : ?>
             <div class="col-auto">
                 <a href="<?= base_url('/masyarakat/create') ?>" class="btn btn-sm btn-primary btn-icon-split">
                     <span class="icon">
@@ -19,6 +20,7 @@
                     </span>
                 </a>
             </div>
+            <?php endif; ?>
         </div>
     </div>
     <div class="pb-20">
@@ -71,14 +73,16 @@
 
                                         <a class="dropdown-item" href="<?= base_url('/masyarakat/detail/' . $m->username) ?>"><i class="dw dw-eye"></i> Detail</a>
 
-                                        <a class="dropdown-item" href="<?= base_url('/masyarakat/edit/' . $m->userid) ?>"><i class="dw dw-edit2"></i> Edit</a>
+                                        <?php if (in_groups('Admin')) : ?>
+                                            <a class="dropdown-item" href="<?= base_url('/masyarakat/edit/' . $m->userid) ?>"><i class="dw dw-edit2"></i> Edit</a>
 
-                                        <?php if ($m->status == 'banned') { ?>
-                                            <a href="<?= base_url('/masyarakat/unban/' . $m->userid) ?>" class="dropdown-item btn-unban"><i class=" dw dw-ban"></i> unBan!</a>
-                                        <?php } else { ?>
-                                            <a href="javascript:;" class="dropdown-item" onclick="banned(<?= $m->userid ?>)"><i class="dw dw-ban"></i> Ban!</a>
-                                        <?php } ?>
-                                        <a href="<?= base_url('/masyarakat/delete/' . $m->userid) ?>" class="dropdown-item btn-delete"><i class="dw dw-delete-3"></i> Hapus</a>
+                                            <?php if ($m->status == 'banned') { ?>
+                                                <a href="<?= base_url('/masyarakat/unban/' . $m->userid) ?>" class="dropdown-item btn-unban"><i class=" dw dw-ban"></i> unBan!</a>
+                                            <?php } else { ?>
+                                                <a href="javascript:;" class="dropdown-item" onclick="banned(<?= $m->userid ?>)"><i class="dw dw-ban"></i> Ban!</a>
+                                            <?php } ?>
+                                            <a href="<?= base_url('/masyarakat/delete/' . $m->userid) ?>" class="dropdown-item btn-delete"><i class="dw dw-delete-3"></i> Hapus</a>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </td>
@@ -188,7 +192,7 @@
     function banned(userid) {
         $.ajax({
             type: "POST",
-            url: "<?= base_url('/masyarakat/bannedForm/' . $m->userid) ?>",
+            url: "<?= base_url('/masyarakat/bannedForm') ?>",
             data: {
                 userid: userid
             },

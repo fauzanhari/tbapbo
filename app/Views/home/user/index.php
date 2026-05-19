@@ -108,9 +108,6 @@
                     <?= $this->include('home/widget/search') ?>
                     <!-- Search End -->
 
-                    <!-- Sub Email Start -->
-                    <?= $this->include('home/widget/subscribeEmail') ?>
-                    <!-- Sub Email End -->
                 </div>
             </div>
         </div>
